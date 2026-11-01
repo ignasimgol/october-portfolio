@@ -124,6 +124,13 @@ type Video = {
       cover: 'https://ik.imagekit.io/dhlq5fcy7w/covers/securitas.jpg'
     },
     {
+      id: 's9',
+      title: 'Bvlgari - Teatro Real',
+      src: 'https://res.cloudinary.com/dwu8zidoo/video/upload/v1793570413/event_highlights_9-16.mp4',
+      category: 'social_media',
+      cover: 'https://ik.imagekit.io/dhlq5fcy7w/abu%20dhabi/bvlgari.jpg'
+    },
+    {
       id: 's10',
       title: 'Brisa - Gin MG',
       src: 'https://res.cloudinary.com/dwu8zidoo/video/upload/v1788796505/brisa.mp4',

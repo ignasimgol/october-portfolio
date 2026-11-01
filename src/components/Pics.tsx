@@ -117,7 +117,56 @@ const pics: PicItem[] = [
     category: 'sports',
   },
   // Events (ordered)
-
+  {
+    src: 'https://i.postimg.cc/XvwDqCM2/google-event1.webp',
+    alt: 'Event photography',
+    category: 'events',
+  },
+  {
+    src: 'https://i.postimg.cc/s2p0xhFT/google-event2.webp',
+    alt: 'Event photography',
+    category: 'events',
+  },
+  {
+    src: 'https://i.postimg.cc/mrQ6kHxj/google-event3.webp',
+    alt: 'Event photography',
+    category: 'events',
+  },
+  {
+    src: 'https://i.postimg.cc/g0vBjZ9N/google-event4.webp',
+    alt: 'Event photography',
+    category: 'events',
+  },
+  {
+    src: 'https://i.postimg.cc/xdKF8zrR/google-event5.webp',
+    alt: 'Event photography',
+    category: 'events',
+  },
+  {
+    src: 'https://i.postimg.cc/g0vBjZ9K/google-event6.webp',
+    alt: 'Event photography',
+    category: 'events',
+  },
+  {
+    src: 'https://i.postimg.cc/nLvwrD8q/google-event7.webp',
+    alt: 'Event photography',
+    category: 'events',
+  },
+  {
+    src: 'https://i.postimg.cc/YS1y0Wc1/google-event8.webp',
+    alt: 'Event photography',
+    category: 'events',
+  },
+  {
+    src: 'https://i.postimg.cc/rpSYsr6G/google-event9.webp',
+    alt: 'Event photography',
+    category: 'events',
+  },
+  {
+    src: 'https://i.postimg.cc/rpSYsr61/google-event10.webp',
+    alt: 'Event photography',
+    category: 'events',
+  },
   {
     src: 'https://ik.imagekit.io/dhlq5fcy7w/events/event_2.jpg',
     alt: 'Event photography',
@@ -175,7 +224,7 @@ const abuDhabi: PicItem[] = [
 ]
 
 export default function Pics() {
-  const [activeCategory, setActiveCategory] = useState<Category>('street')
+  const [activeCategory, setActiveCategory] = useState<Category>('events')
   const [activeIndex, setActiveIndex] = useState(0)
   const scrollContainerRef = useRef<HTMLDivElement | null>(null)
   const helsinkiItemRefs = useRef<Array<HTMLElement | null>>([])
@@ -337,7 +386,7 @@ export default function Pics() {
     <div className="space-y-8">
       {/* Category Navigation */}
       <nav className="flex justify-start gap-2 text-xs">
-        {(['street', 'sports', 'events'] as const).map((cat) => (
+        {([ 'events', 'street', 'sports'] as const).map((cat) => (
           <button
             key={cat}
             onClick={() => setActiveCategory(cat)}
