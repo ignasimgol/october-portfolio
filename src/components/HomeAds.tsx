@@ -35,7 +35,7 @@ function buildVimeoEmbed(url: string) {
   }
 }
 
-function HomeAds() {
+function HomeAds({ showVideos = true }: { showVideos?: boolean }) {
   const horizontalRef = useRef<HTMLDivElement | null>(null)
   const verticalRef = useRef<HTMLDivElement | null>(null)
   const [openedVideosByTitle, setOpenedVideosByTitle] = useState<Record<string, boolean>>({})
@@ -236,8 +236,9 @@ function HomeAds() {
         </div>
       </div>
 
-      <div className="space-y-6">
-        {adVideos.map((video) => {
+      {showVideos && (
+        <div className="space-y-6">
+          {adVideos.map((video) => {
           const isOpen = Boolean(openedVideosByTitle[video.title])
 
           return (
@@ -281,8 +282,9 @@ function HomeAds() {
               <p className="text-left text-sm text-neutral-700">{video.title}</p>
             </article>
           )
-        })}
-      </div>
+          })}
+        </div>
+      )}
 
       <div className="relative">
         <div

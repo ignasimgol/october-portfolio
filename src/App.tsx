@@ -9,6 +9,20 @@ import HomeAds from './components/HomeAds'
 import HomeSports from './components/HomeSports'
 import VideoEditing from './components/VideoEditing'
 import VideoTile from './components/VideoTile'
+import { homeSportsImages } from './data/HomeSportsImages'
+
+const featuredProjectIds = ['a34', 'a36', 'a33', 'a7', 'a35', 'a1', 'a6', 'p1']
+const featuredProjectColors = [
+  '#718362',
+  '#a14b2c',
+  '#405d76',
+  '#856d50',
+  '#5c485a',
+  '#ad8052',
+  '#4e7167',
+  '#704d3b',
+]
+const featuredPhotoSeries = homeSportsImages.filter((image) => image.alt === 'Canada Manresa').slice(0, 4)
 
 function App() {
   // Comprobación de página oculta por parámetro de URL (?page=video) o Hash (#video)
@@ -24,6 +38,8 @@ function App() {
 
 
   const [activeTab, setActiveTab] = useState<Tab>('home')
+  const [activePhotoIndex, setActivePhotoIndex] = useState(0)
+  const featuredPhotoCarouselRef = useRef<HTMLDivElement | null>(null)
   // Notificación (toast)
   const [toast, setToast] = useState<string | null>(null)
   const [isContactHovered, setIsContactHovered] = useState(false)
@@ -91,7 +107,7 @@ type Video = {
     {
       id: 'a35',
       title: 'Le Picnic - Veuve Clicquot',
-      src: 'https://player.vimeo.com/video/1222511613?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479"',
+      src: 'https://player.vimeo.com/video/1222511613?title=0&amp;byline=0&amp;portrait=0&amp;badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479',
       category: 'commercials',
       cover: 'https://ik.imagekit.io/dhlq5fcy7w/abu%20dhabi/anuncis3.jpg'
     },
@@ -187,7 +203,8 @@ type Video = {
       ? []
       : videos.filter((v) => v.category === activeTab)
 
-  const heroGif = 'https://ik.imagekit.io/dhlq5fcy7w/covers/rove-2.gif'
+  const activeFeaturedPhoto = featuredPhotoSeries[activePhotoIndex]
+  const featuredPhotoCover = featuredPhotoSeries[(activePhotoIndex + 1) % featuredPhotoSeries.length]
 
   useEffect(() => {
     document.body.style.backgroundColor = isContactHovered ? '#FFDE59' : ''
@@ -249,7 +266,8 @@ type Video = {
   }, [])
 
   return (
-    <div className={`min-h-screen text-black transition-colors duration-300 ${isContactHovered ? 'bg-[#FFDE59]' : 'bg-white'}`}>
+    <div className="min-h-screen bg-white p-2 md:p-4">
+      <div className={`min-h-[calc(100vh-1rem)] overflow-hidden rounded-xl text-[#28251f] transition-colors duration-300 md:min-h-[calc(100vh-2rem)] ${isContactHovered ? 'bg-[#e7dfd2]' : 'bg-[#f1eee7]'}`}>
       {toast && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div className="bg-black text-white max-w-md w-11/12 rounded-md shadow-lg px-5 py-4">
@@ -259,9 +277,9 @@ type Video = {
           </div>
         </div>
       )}
-      <header className="px-6 md:px-10 py-6">
+      <header className="mx-auto max-w-6xl px-5 py-5 md:px-10 md:pb-4 md:pt-6">
         <div className="flex items-center justify-between gap-4">
-          <h1 className="text-sm md:text-xl font-semibold text-left leading-tight">Maria del Río - Filmmaker, fotógrafa y editora de vídeo</h1>
+            <p className="text-xs font-medium tracking-wide">Maria del Río</p>
           <div className="flex items-center gap-3 text-sm shrink-0">
             <a
               href="https://www.instagram.com/bymariadelrio"
@@ -302,7 +320,7 @@ type Video = {
               </svg>
             </a>
             <button
-              className="cta-button border border-black px-3 py-1 rounded hover:bg-black hover:text-white transition"
+              className="rounded-full border border-[#28251f]/30 px-4 py-2 transition hover:bg-[#28251f] hover:text-white"
               onClick={() => setActiveTab('contact')}
               onMouseEnter={() => setIsContactHovered(true)}
               onMouseLeave={() => setIsContactHovered(false)}
@@ -312,51 +330,246 @@ type Video = {
           </div>
         </div>
 
-        <div className="mt-6 md:mt-8">
-          <div className="relative w-full h-40 sm:h-48 md:h-56 lg:h-64 rounded-md overflow-hidden">
-            <img
-              src={heroGif}
-              alt="hero image"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 z-10 flex items-center justify-center">
-              <div className="w-full max-w-3xl px-4 py-3 sm:px-6 sm:py-4 rounded">
-                <p className="whitespace-nowrap text-center text-white text-sm sm:text-2xl md:text-4xl font-bold leading-tight">
-                  
-                </p>
-              </div>
-            </div>
+        <div className="mt-6 grid gap-4 md:grid-cols-[1.15fr_0.85fr] md:items-end">
+          <h1 className="font-serif text-5xl font-normal leading-[0.95] tracking-[-0.055em] sm:text-6xl md:text-7xl">
+            Maria del Río
+          </h1>
+          <div className="max-w-sm text-sm leading-5 text-[#625c52] md:justify-self-end">
+            <p>Filmmaker, fotógrafa y editora de vídeo en Barcelona.</p>
+            <p className="mt-3 text-[10px] uppercase tracking-[0.15em] text-[#8a8276]">
+              Commercials / Social Media / Sports / Weddings
+            </p>
           </div>
         </div>
-
       </header>
 
-      <div className="px-6 md:px-10">
+      <div className="mx-auto max-w-6xl px-5 md:px-10">
         <div ref={navSentinelRef} className="hidden md:block h-px" />
         <Navigation activeTab={activeTab} onTabChange={setActiveTab} />
 
-        <main className="pb-20">
+        <main className="pb-12">
         {activeTab === 'about' ? (
           <About
             onContactClick={() => setActiveTab('contact')}
             onContactHoverChange={setIsContactHovered}
           />
         ) : activeTab === 'photo' ? (
-          <Pics />
+          <>
+            <Pics />
+            <section className="mt-12 space-y-4">
+              <h2 className="font-serif text-2xl md:text-3xl">Fotografía deportiva</h2>
+              <HomeSports />
+            </section>
+          </>
         ) : activeTab === 'contact' ? (
           <ContactForm />
         ) : activeTab === 'home' ? (
-          <div className="space-y-12 md:space-y-16">
-            <Brands />
-            <section className="space-y-5">
-              <h2 className="text-left text-2xl font-semibold md:text-3xl">Commercials</h2>
-              <HomeAds />
-            </section>
-            <section className="space-y-5">
-              <h2 className="text-left text-2xl font-semibold md:text-3xl">Sports</h2>
-              <HomeSports />
-            </section>
-          </div>
+            <div className="space-y-8 pb-8 md:space-y-10">
+              <section className="space-y-3">
+                <div className="flex items-end justify-between gap-3">
+                  <h2 className="font-serif text-2xl font-normal md:text-3xl">Trabajos destacados</h2>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('commercials')}
+                    className="text-right text-[11px] text-[#8a5139] hover:underline"
+                  >
+                    Ver todos los trabajos <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-1 md:grid-cols-4">
+                  {featuredProjectIds.map((videoId, index) => {
+                    const video = videos.find((item) => item.id === videoId)
+                    if (!video) return null
+
+                    return (
+                      <article key={video.id} className="relative min-w-0 overflow-hidden">
+                        <VideoTile
+                          src={video.src}
+                          title={video.title}
+                          cover={video.cover}
+                          aspect="aspect-[1.8/1]"
+                          className="!rounded-none"
+                        />
+                        <div
+                          className="pointer-events-none absolute inset-0 flex flex-col justify-end p-3 text-white"
+                          style={{
+                            backgroundImage: `linear-gradient(0deg, ${featuredProjectColors[index]}F2 0%, ${featuredProjectColors[index]}80 48%, transparent 100%)`,
+                          }}
+                        >
+                          <span className="line-clamp-2 text-xs font-medium leading-4 sm:text-sm">{video.title}</span>
+                          <span className="mt-1 text-[10px] leading-3 text-white/90 sm:text-xs">Ver vídeo ↗</span>
+                        </div>
+                      </article>
+                    )
+                  })}
+                </div>
+              </section>
+
+              <section className="space-y-3">
+                <div className="flex items-end justify-between gap-3">
+                  <h2 className="font-serif text-2xl font-normal md:text-3xl">Social Media</h2>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('social_media')}
+                    className="text-right text-[11px] text-[#8a5139] hover:underline"
+                  >
+                    Ver todos los vídeos <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                  {videos.filter((video) => video.category === 'social_media').slice(0, 5).map((video) => (
+                    <article key={video.id} className="min-w-0">
+                      <VideoTile
+                        src={video.src}
+                        title={video.title}
+                        cover={video.cover}
+                        aspect="aspect-[9/16]"
+                      />
+                      <p className="mt-2 text-xs">{video.title}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              <section className="space-y-3">
+                <div className="flex items-end justify-between gap-3">
+                  <h2 className="font-serif text-3xl font-normal md:text-4xl">Foto</h2>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('photo')}
+                    className="text-right text-sm text-[#8a5139] hover:underline md:text-base"
+                  >
+                    Ver todas las series <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+                <div className="grid gap-1 bg-[#faf9f5] p-1 sm:grid-cols-2">
+                  <div className="relative aspect-square overflow-hidden sm:aspect-auto sm:min-h-[460px] md:min-h-[540px] xl:min-h-[620px]">
+                    <img
+                      src={activeFeaturedPhoto.src}
+                      alt="Canada Manresa, fotografía de baloncesto"
+                      loading="lazy"
+                      className="absolute inset-0 hidden h-full w-full object-cover sm:block"
+                    />
+                    <div
+                      ref={featuredPhotoCarouselRef}
+                      onScroll={(event) => {
+                        const carousel = event.currentTarget
+                        const nextIndex = Math.round(carousel.scrollLeft / Math.max(carousel.clientWidth, 1))
+                        setActivePhotoIndex((current) => current === nextIndex ? current : nextIndex)
+                      }}
+                      className="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:hidden"
+                      aria-label="Galería de fotos de Canada Manresa"
+                    >
+                      {featuredPhotoSeries.map((photo, index) => (
+                        <div key={photo.src} className="h-full w-full flex-none snap-center [scroll-snap-stop:always]">
+                          <img
+                            src={photo.src}
+                            alt={`Canada Manresa, foto ${index + 1}`}
+                            loading="lazy"
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                    <div className="absolute inset-x-0 bottom-4 hidden justify-center gap-2 sm:flex">
+                      {featuredPhotoSeries.map((photo, index) => (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => setActivePhotoIndex(index)}
+                          aria-label={`Ver foto ${index + 1} de Canada Manresa`}
+                          aria-pressed={activePhotoIndex === index}
+                          className={`h-16 w-12 overflow-hidden border-2 bg-white transition sm:h-24 sm:w-16 md:h-28 md:w-20 ${
+                            activePhotoIndex === index ? 'scale-105 border-white' : 'border-white/70 opacity-85'
+                          }`}
+                        >
+                          <img src={photo.src} alt="" className="h-full w-full object-cover" loading="lazy" />
+                        </button>
+                      ))}
+                    </div>
+                    <div className="absolute inset-x-0 bottom-4 flex justify-center gap-2 sm:hidden">
+                      {featuredPhotoSeries.map((photo, index) => (
+                        <button
+                          key={photo.src}
+                          type="button"
+                          onClick={() => featuredPhotoCarouselRef.current?.scrollTo({
+                            left: index * (featuredPhotoCarouselRef.current?.clientWidth ?? 0),
+                            behavior: 'smooth',
+                          })}
+                          aria-label={`Ir a la foto ${index + 1} de Canada Manresa`}
+                          aria-pressed={activePhotoIndex === index}
+                          className={`h-2 w-2 rounded-full transition ${
+                            activePhotoIndex === index ? 'bg-white scale-110' : 'bg-white/55'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <div className="flex min-h-[460px] flex-col items-center justify-around bg-[#faf9f5] px-5 py-8 text-center sm:px-7 md:min-h-[540px] xl:min-h-[620px]">
+                    <p className="text-sm text-[#746d62]">Serie 1 de 4</p>
+                    <h3 className="font-sans text-5xl font-black uppercase leading-[0.84] tracking-[-0.07em] sm:text-5xl md:text-7xl">
+                      Canadá<br />Manresa
+                    </h3>
+                    <div className="flex items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('photo')}
+                        aria-label="Abrir la serie de fotos Canada Manresa"
+                        className="h-56 w-40 overflow-hidden rounded-2xl sm:h-64 sm:w-48 md:h-80 md:w-56"
+                      >
+                        <img
+                          src={featuredPhotoCover.src}
+                          alt="Portada de la serie Canada Manresa"
+                          className="h-full w-full object-cover"
+                          loading="lazy"
+                        />
+                      </button>
+                    </div>
+                    <p className="max-w-xs text-sm font-medium leading-6">
+                      Baloncesto en Manresa, capturado desde dentro de la pista.
+                    </p>
+                  </div>
+                </div>
+              </section>
+
+              <section className="border-y border-[#28251f]/15 py-5 text-center">
+                <p className="text-xs text-[#746d62]">Han confiado en mí</p>
+                <Brands />
+              </section>
+
+              <section className="grid items-center gap-5 border-y border-[#28251f]/15 py-6 md:grid-cols-[0.7fr_1fr] md:gap-10 md:py-8">
+                <img
+                  src="https://ik.imagekit.io/dhlq5fcy7w/profile/about%20(1).jpg?updatedAt=1771702031099"
+                  alt="Maria del Río"
+                  loading="lazy"
+                  className="aspect-[3/2] w-full object-cover object-[center_28%] md:aspect-[4/3]"
+                />
+                <div className="max-w-xl md:py-6">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8a5139]">Sobre mí</p>
+                  <h2 className="mt-3 font-serif text-2xl leading-tight tracking-[-0.03em] sm:text-3xl md:text-4xl">
+                    Grabo y edito vídeos cortos, con ritmo y buen rollo.
+                  </h2>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('about')}
+                    className="mt-5 inline-flex min-h-11 items-center gap-3 rounded-full border border-[#8a5139]/35 px-5 text-sm font-medium text-[#8a5139] transition-colors hover:bg-[#8a5139] hover:text-[#faf9f5]"
+                  >
+                    Más sobre mí <span aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              </section>
+
+              <section className="space-y-2 pt-2">
+                <h2 className="text-center font-serif text-2xl md:text-3xl">Creamos algo juntos?</h2>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="mx-auto block text-xs hover:underline"
+                >
+                  bymariadelrio@gmail.com
+                </button>
+              </section>
+            </div>
         ) : activeTab === 'social_media' ? (
           <section className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">
             {filtered.map((v) => (
@@ -369,22 +582,28 @@ type Video = {
             ))}
           </section>
         ) : (
-          <section className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {filtered.map((v) => (
-              <div key={v.id} className="flex flex-col">
-                <VideoTile src={v.src} title={v.title} cover={v.cover} />
-                <div className="mt-2 text-xs text-black">
-                  {v.title}
+          <>
+            <section className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              {filtered.map((v) => (
+                <div key={v.id} className="flex flex-col">
+                  <VideoTile src={v.src} title={v.title} cover={v.cover} />
+                  <div className="mt-2 text-xs text-black">
+                    {v.title}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </section>
+              ))}
+            </section>
+            <section className="mt-12 space-y-4">
+              <h2 className="font-serif text-2xl md:text-3xl">Imágenes de campañas</h2>
+              <HomeAds showVideos={false} />
+            </section>
+          </>
         )}
         </main>
       </div>
 
-      <footer className="border-t border-neutral-200 px-6 md:px-10 py-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-sm">
+      <footer className="mx-auto max-w-6xl border-t border-[#28251f]/15 px-5 py-4 md:px-10">
+        <div className="flex flex-col gap-3 text-xs sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
             <a
               href="https://www.instagram.com/bymariadelrio"
@@ -425,29 +644,14 @@ type Video = {
               </svg>
             </a>
           </div>
-          <div className="flex items-end gap-3 flex-col">
-            <span className="font-semibold">Maria del Río. All rights reserved. 2025.</span>
-            <button
-              onClick={handleCopyEmail}
-              className="underline hover:opacity-70"
-              aria-label="Copy email to clipboard"
-            >
-              bymariadelrio@gmail.com
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab('contact')}
-              onMouseEnter={() => setIsContactHovered(true)}
-              onMouseLeave={() => setIsContactHovered(false)}
-              className="underline hover:opacity-70"
-              aria-label="Go to contact tab"
-            >
-              Contact Me
-            </button>
+          <div className="flex items-center gap-3 text-[#746d62]">
             <span>Barcelona</span>
+            <span aria-hidden="true">·</span>
+            <span>© 2026</span>
           </div>
         </div>
       </footer>
+      </div>
     </div>
   )
 }

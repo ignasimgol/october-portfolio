@@ -11,7 +11,7 @@ const copy: Record<Lang, { title: string; paragraphs: string[] }> = {
   en: {
     title: 'Hi there!',
     paragraphs: [
-      'I’m María del Río. I grew up with cinema always present, and with a camera never far away.',
+      'I’m Maria del Río. I grew up with cinema always present, and with a camera never far away.',
       'Video editor, photographer and filmmaker ✂️ 📷 🎥',
       'I have worked with production companies such as Serena (Madrid) and She Films (Abu Dhabi), taking part in advertising and cultural campaigns, as well as projects for brands like Banco Santander, Alsa and Securitas Direct, and collaborating on productions in Dubai.',
       '🌍 My international experience has allowed me to work in multicultural environments and adapt to different ways of producing.',
@@ -21,7 +21,7 @@ const copy: Record<Lang, { title: string; paragraphs: string[] }> = {
   es: {
     title: '¡Hola!',
     paragraphs: [
-      'Soy María del Río. Crecí con el cine muy presente y con una cámara siempre cerca.',
+      'Soy Maria del Río. Crecí con el cine muy presente y con una cámara siempre cerca.',
       'Editora de vídeo, fotógrafa y filmmaker ✂️ 📷 🎥',
       'He trabajado en productoras como Serena (Madrid) y She Films (Abu Dhabi), participando en campañas publicitarias y culturales, así como en proyectos para marcas como Banco Santander, Alsa y Securitas Direct, además de colaborar en producciones en Dubái.',
       '🌍 La experiencia internacional me ha permitido trabajar en entornos multiculturales y adaptarme a distintas formas de producir.',
@@ -31,7 +31,7 @@ const copy: Record<Lang, { title: string; paragraphs: string[] }> = {
   ca: {
     title: 'Hola!',
     paragraphs: [
-      'Sóc la María del Río. Vaig créixer amb el cinema molt present i amb una càmera sempre a prop.',
+      'Sóc la Maria del Río. Vaig créixer amb el cinema molt present i amb una càmera sempre a prop.',
       'Editora de vídeo, fotògrafa i filmmaker ✂️ 📷 🎥',
       'He treballat en productores com Serena (Madrid) i She Films (Abu Dhabi), participant en campanyes publicitàries i culturals, així com en projectes per a marques com Banco Santander, Alsa i Securitas Direct, a més de col·laborar en produccions a Dubai.',
       '🌍 L’experiència internacional m’ha permès treballar en entorns multiculturals i adaptar-me a diferents maneres de produir.',

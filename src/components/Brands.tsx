@@ -25,7 +25,7 @@ const duplicatedLogos = [...logos, ...logos]
 
 function Brands() {
   return (
-    <section className="pb-10 pt-2">
+    <section className="py-2">
       <div
         className="brand-carousel rounded-md py-5 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
         aria-label="Featured brands"
