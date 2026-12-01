@@ -547,7 +547,7 @@ type Video = {
                 <div className="max-w-xl md:py-6">
                   <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8a5139]">Sobre mí</p>
                   <h2 className="mt-3 font-serif text-2xl leading-tight tracking-[-0.03em] sm:text-3xl md:text-4xl">
-                    Grabo y edito vídeos cortos, con ritmo y buen rollo.
+                    Actualmente freelance en Barcelona. Disponible para proyectos y colaboraciones.
                   </h2>
                   <button
                     type="button"
